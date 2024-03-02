@@ -1,0 +1,39 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+.container1 {
+  display: flex;
+  height: 100vh; /* Set container height to viewport height */
+}
+
+.left,
+.right {
+  flex: 1; /* Each div takes up equal width */
+}
+
+.left {
+  background-color: #157347; /* Background color for left div */
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  color: azure;
+}
+.inner-left {
+  flex: 1;
+}
+.right {
+  background-color: #c2deba; /* Background color for right div */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.left > img {
+  width: 60%;
+
+  flex: 1;
+}

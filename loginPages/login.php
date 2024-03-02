@@ -1,7 +1,7 @@
 <?php
 session_start();
-include '../database/db_connection.php';
-
+include './database/db_connection.php';
+// include '../bootstrap.php';
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'];
     $password = $_POST['password'];
@@ -22,7 +22,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Verify password
         if ($password== $row['password']) {
             $_SESSION['username'] = $username;
-            header("Location: welcome.php");
+            $_SESSION['type']=$row['user_type'];
+            header("Location: ../home.php");
             exit(); // Stop further execution after redirection
         } else {
             $error = "Invalid password";
@@ -40,20 +41,28 @@ $conn->close();
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
     <link href="../css/login.css" rel="stylesheet" />
 </head>
+
 <body>
-    <h2>Login</h2>
-    <?php if (isset($error)) : ?>
-        <div class="error"><?php echo $error; ?></div>
-    <?php endif; ?>
-    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-        Username: <input type="text" name="username" required><br>
-        Password: <input type="password" name="password" required><br>
-        <input type="submit" value="Login">
-    </form>
+    <div class="login1 container">
+
+        <h2>Login</h2>
+        <form method="post" class="card p-4 mx-5" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+            Username: <input type="text" class="form-control" name="username" required><br>
+            Password: <input type="password" class="form-control" name="password" required><br>
+            <?php if (isset($error)) : ?>
+            <div class="error alert alert-danger"><?php echo $error; ?></div>
+            <?php else: ?>
+            <div class="error alert alert-success"><?php echo "Login successful";?></div>
+            <?php endif; ?>
+            <input class="btn btn-success" type="submit" value="Login">
+        </form>
+    </div>
 </body>
+
 </html>

@@ -15,9 +15,9 @@ if ($conn->connect_error) {
 // Create database if it does not exist
 $sql_create_db = "CREATE DATABASE IF NOT EXISTS $database";
 if ($conn->query($sql_create_db) === TRUE) {
-    echo "Database created successfully<br>";
+    //echo "Database created successfully<br>";
 } else {
-    echo "Error creating database: " . $conn->error;
+    //echo "Error creating database: " . $conn->error;
 }
 
 // Select the database
@@ -33,8 +33,8 @@ $sql_create_table = "CREATE TABLE IF NOT EXISTS `users` (
     `password` VARCHAR(15) NOT NULL
 );";
 if ($conn->query($sql_create_table) === TRUE) {
-    echo "Table users created successfully<br>";
+    //echo "Table users created successfully<br>";
 } else {
-    echo "Error creating table: " . $conn->error;
+    //echo "Error creating table: " . $conn->error;
 }
 ?>
