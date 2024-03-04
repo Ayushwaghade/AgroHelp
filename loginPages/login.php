@@ -22,8 +22,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Verify password
         if ($password== $row['password']) {
             $_SESSION['username'] = $username;
+            $_SESSION['user_id']=$row['user_id'];
             $_SESSION['type']=$row['user_type'];
-            header("Location: ../home.php");
+            header("Location: ./homepage.html");
             exit(); // Stop further execution after redirection
         } else {
             $error = "Invalid password";
@@ -45,7 +46,7 @@ $conn->close();
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
-    <link href="../css/login.css" rel="stylesheet" />
+    <!-- <link href="./css/login.css" rel="stylesheet" /> -->
 </head>
 
 <body>

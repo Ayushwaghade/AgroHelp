@@ -7,7 +7,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Validate user inputs
     $name = $_POST['name'];
     $username = $_POST['username'];
-    $mobile = $_POST['mobile_no'];
+    $mobile = $_POST['mobile'];
     $user_type = $_POST['type'];
     $password = $_POST['password'];
 
@@ -41,7 +41,9 @@ $conn->close();
 
         <h2>Sign Up</h2>
         <?php if (!empty($message)) : ?>
-        <div class="message"><?php echo $message; ?></div>
+        <div class="message"><?php 
+            // echo $message; 
+            ?></div>
         <?php endif; ?>
         <form method="post" class="container card p-3 mx-2"
             action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">

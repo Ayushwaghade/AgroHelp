@@ -1,6 +1,3 @@
-<?php
-  include './database/db_connection.php';
-?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -15,9 +12,43 @@
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
     </script>
     <link rel="stylesheet" href="./css/style.css" />
+    <script src="./script.js"></script>
+    <style>
+    .b1 {
+        position: absolute;
+        top: 7%;
+        right: 5%;
+    }
+
+    .page {
+        display: none;
+        /* Hide all pages by default */
+    }
+
+    .visible {
+        display: block;
+        /* Show the page with class "visible" */
+    }
+    </style>
 </head>
+<script>
+function showSignup() {
+    document.getElementById('signupPage').classList.remove('visible');
+    document.getElementById('loginPage').classList.add('visible');
+}
+
+function showLogin() {
+    document.getElementById('signupPage').classList.add('visible');
+    document.getElementById('loginPage').classList.remove('visible');
+}
+</script>
 
 <body>
+
+    <div class="b1">
+        <button class="btn btn-success" onclick="showSignup()">Signup</button>
+        <button class="btn btn-success" onclick="showLogin()">Login</button>
+    </div>
     <div class="container1">
         <div class="left container">
             <div class="inner-left">
@@ -32,8 +63,13 @@
             <img src="./assets/farmer.png" alt="image 1" />
         </div>
         <div class="right">
-            <div class="page container">
+            <div id="signupPage" class="page visible container">
+
                 <?php include './loginPages/login.php'; ?>
+            </div>
+            <div id="loginPage" class="page container">
+
+                <?php include './loginPages/signup.php'; ?>
             </div>
         </div>
     </div>
