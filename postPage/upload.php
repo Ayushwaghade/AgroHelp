@@ -1,5 +1,6 @@
 <?php
-include '../database/db_connection.php';
+session_start();
+// include '../database/db_connection.php';
 //Database connection
 $servername = "localhost";
 $username = "root";
@@ -19,9 +20,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Sanitize input
     $title = $conn->real_escape_string($_POST['title']);
     $description = $conn->real_escape_string($_POST['description']);
-
+    $user_id=$_POST['user_id'];
     // Insert post into database
-    $sql = "INSERT INTO posts (title, description, image) VALUES ('$title', '$description', '$image')";
+    $sql = "INSERT INTO posts (title, description, image,userid) VALUES ('$title', '$description', '$image','$user_id')";
     if ($conn->query($sql) === TRUE) {
         echo "New record created successfully";
 
@@ -29,17 +30,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $post_id = $conn->insert_id;
 
         // Handle solutions
-        if (!empty($_POST['solution'])) {
-            $solution = $conn->real_escape_string($_POST['solution']);
+        // if (!empty($_POST['solution'])) {
+        //     $solution = $conn->real_escape_string($_POST['solution']);
 
-            // Insert solution into database
-            $solution_sql = "INSERT INTO solutions (post_id, solution) VALUES ('$post_id', '$solution')";
-            if ($conn->query($solution_sql) === TRUE) {
-                echo "Solution added successfully";
-            } else {
-                echo "Error adding solution: " . $conn->error;
-            }
-        }
+        //     // Insert solution into database
+        //     $solution_sql = "INSERT INTO solutions (post_id, solution) VALUES ('$post_id', '$solution')";
+        //     if ($conn->query($solution_sql) === TRUE) {
+        //         echo "Solution added successfully";
+        //     } else {
+        //         echo "Error adding solution: " . $conn->error;
+        //     }
+        // }
     } else {
         echo "Error: " . $sql . "<br>" . $conn->error;
     }

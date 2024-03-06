@@ -3,86 +3,83 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Side Navigation Bar</title>
+    <link rel="stylesheet" href="./css/homepage.css" />
+    <script src="https://kit.fontawesome.com/b99e675b6e.js"></script>
 </head>
-<style>
-.main {
-    position: absolute;
-    left: 110px;
-    width: 100%;
-}
-
-.mainbody {
-
-    /* height: 600px; */
-    background: blue;
-    /* width: 1400px; */
-}
-</style>
 
 <body>
-
-    <div class="header">
-        <div class="main">
-            <nav>
-                <?php include './navbar.html'?>
-            </nav>
-            <div class="mainbody">
-
+    <div class="wrapper">
+        <div class="sidebar">
+            <img src="./assets/logo.png" alt="Image" width="100" height="100" />
+            <ul>
+                <li style="background-color: #118253">
+                    <a href="#" style="color: aliceblue"><i class="fas fa-home"></i>Home</a>
+                </li>
+                <li>
+                    <a href="./profile/profile.html"><i class="fas fa-user"></i>Profile</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-address-card"></i>About</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-address-book"></i>Contact Us</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-map-pin"></i>Location</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-blog"></i>Services</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-project-diagram"></i>Share</a>
+                </li>
+            </ul>
+            <div class="social_media">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
-        <div class="slide-nav">
-            <div class="user">
-                <img src="images/user.png" class="user-img" />
-                <div>
-                    <h2>Anuja Tongse</h2>
-                    <p>anujatongse@gmail.com</p>
+        <div class="main_content">
+            <div class="header">Welcome!! Have a nice day.</div>
+            <div class="info">
+                <div class="card_viwe">
+                    <div class="search_problem">
+                        <input type="text" placeholder="Search your Problem" />
+                    </div>
+                    <div class="Add_prblem">
+                        <input type="text" placeholder="Add your Problem" />
+                    </div>
                 </div>
-                <img src="images/star.png" class="star-img" />
+                <div class="main">
+                    <div class="Problems">
+                        <?php include './postPage/fetchPosts.php'; ?>
+                    </div>
+                    <div class="update">
+                        <div style="display: flex">
+                            <h3>Leatest News</h3>
+                            <h3 class="share">
+                                Share&nbsp;
+                                <i class="fa fa-share-alt" style="font-size: 18px"></i>
+                            </h3>
+                        </div>
+                        <img style="margin-top: 10px; border-radius: 5px" src="./assets/news_1.png" alt="image"
+                            width="350" height="200" />
+                        <h3 style="color: #4a4747; margin-top: 5px">
+                            Headline: predicted onion shortage is set to pinch consumers
+                        </h3>
+                        <p>
+                            India may face a significant onion supply shortage, leading to a
+                            potential price surge in early March. Despite stable prices due
+                            to a supply glut, industry representatives warn of a 30% drop in
+                            the rabi harvest. Deficient rainfall in 2023 led to a price
+                            increase, prompting the government to ban onion exports until
+                            March 2024.
+                        </p>
+                    </div>
+                </div>
             </div>
-            <ul>
-                <li>
-                    <img src="images/dashboard.png" />
-                    <p>Profile</p>
-                </li>
-                <li>
-                    <img src="images/reports.png" />
-                    <p>Home</p>
-                </li>
-                <li>
-                    <img src="images/rewards.png" />
-                    <p>Yojna</p>
-                </li>
-                <li>
-                    <img src="images/messages.png" />
-                    <p>News</p>
-                </li>
-                <li>
-                    <img src="images/video-chat.png" />
-                    <p>Sell</p>
-                </li>
-                <li>
-                    <img src="images/projects.png" />
-                    <p>Explore</p>
-                </li>
-                <li>
-                    <img src="images/members.png" />
-                    <p>About Us</p>
-                </li>
-                <li>
-                    <img src="images/setting.png" />
-                    <p>Dashboard</p>
-                </li>
-            </ul>
-
-            <ul>
-                <li>
-                    <img src="images/logout.png" />
-                    <p>Logout</p>
-                </li>
-            </ul>
         </div>
     </div>
 </body>

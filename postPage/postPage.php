@@ -1,3 +1,6 @@
+<?php
+    session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,6 +17,7 @@
         <form id="postForm" enctype="multipart/form-data" action="upload.php" method="post">
             <label for="title">Title:</label>
             <input type="text" id="title" name="title" required><br>
+            <input type="text" id="title" name="user_id" value="<?php echo $_SESSION['user_id'] ?>"><br>
 
             <label for="description">Description:</label>
             <textarea id="description" name="description" required></textarea><br>
@@ -24,9 +28,9 @@
             <button type="submit">Submit</button>
         </form>
 
-        <h2>Posts</h2>
+        <!-- <h2>Posts</h2> -->
         <div id="posts">
-            <?php include 'fetchPosts.php'; ?>
+            <?php //include 'fetchPosts.php'; ?>
         </div>
     </div>
 </body>

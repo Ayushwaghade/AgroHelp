@@ -1,53 +1,45 @@
 <?php
-include '../database/db_connection.php';
-// Database connection
-// $servername = "localhost";
-// $username = "root";
-// $password = "";
-// $database = "your_database_name";
-// $conn = new mysqli($servername, $username, $password, $database);
-// if ($conn->connect_error) {
-//     die("Connection failed: " . $conn->connect_error);
-// }
+session_start();
+include './database/db_connection.php';
 
-// Fetch all posts and their solutions from the database
-$sql = "SELECT posts.*, solutions.solution 
-        FROM posts 
-        LEFT JOIN solutions ON posts.id = solutions.post_id";
+$sql = "SELECT posts.*, solutions.solution, users.username, users.profile_pic
+        FROM posts
+        LEFT JOIN solutions ON posts.id = solutions.post_id
+        LEFT JOIN users ON posts.userid = users.user_id
+        ORDER BY RAND()";
+
 $result = $conn->query($sql);
 
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
-        echo '<div class="post">';
-        echo '<h3>' . $row['title'] . '</h3>';
-        echo '<p>' . $row['description'] . '</p>';
-        echo '<img src="data:image/jpeg;base64,' . $row['image'] . '" alt="' . $row['title'] . '">';
-        // if (!empty($row['solution'])) {
-        //     echo '<p>Solution: ' . $row['solution'] . '</p>';
-        // }
-        
-        $sql = "SELECT * FROM solutions WHERE post_id = $row[id]";
-        $result = $conn->query($sql);
-        if ($result->num_rows > 0) {
-            echo '<form action="submitSolution.php" method="post">';
-        while ($row = $result->fetch_assoc()) {
-            // Display solution details
-            echo '<div class="solution">';
-            echo '<p>' . $row['solution'] . '</p>';
-            echo '</div>';
-           echo '<input type="hidden" name="post_id" value="' . $row['post_id'] . '">';
-           echo '<input type="hidden" name="user_id" value="' . $row['user_id'] . '">';
+        echo '<div class="Problem">
+                            <a href="./postPage/getPost.php?username=' . $row['username'] . '&post_id=' . $row['id'] . '">
+<img class="postPic" style="border-radius: 5%" src="data:image/jpeg;base64,' . $row['image'] . '" alt="' . $row['title'] . '"
+    width="350" height="200" />
+</a>
+<div class="Que_ans">
+    <div class="site-identity">';
+        if (!empty($row['profile_pic'])) {
+            echo '<a href="/"><img style="width:170%;height:100%;border-radius: 100%;padding-top:15%"
+                src="data:image/jpeg;base64,' . $row['profile_pic'] . '" /></a>';
+        } else {
+            echo '<a href="/"><img style="width:170%;height:100%;border-radius: 100%;padding-top:15%"
+                src="https://img.freepik.com/free-vector/man-farmer-work-corn-field-maize-meadow-crop_107791-15081.jpg" /></a>';
         }
-    
-    } else {
-        echo 'No solutions found for this post.';
-    }
-        echo '<label for="solution">Your Solution:</label><br>';
-        echo '<textarea id="solution" name="solution" required></textarea><br>';
-        echo '<button type="submit">Submit Solution</button>';
-        echo '</form>';
-        echo '</div>';
-        echo '</div>';
+        echo '<h3>' . $row['username'] . '</h3>
+    </div>
+
+    <h3>Problem</h3>
+    <p>' . $row['title'] . '</p>
+    <h3>Description</h3>
+    <p>
+        ' . $row['description'] . '
+    </p>
+    <div class="vote">
+        <button><i class="fa fa-thumbs-up"></i>Vote</button>
+    </div>
+</div>
+</div>';
     }
 } else {
     echo 'No posts found.';
